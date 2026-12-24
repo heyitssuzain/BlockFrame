@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "aspectRatio": "9:16",
+  "presets": {
+    "establishingWide": {
+      "fov": 50,
+      "distanceStuds": 20,
+      "targetY": 3.2,
+      "cameraY": 5.4,
+      "easing": "easeInOutCubic"
+    },
+    "mediumDialogue": {
+      "fov": 42,
+      "distanceStuds": 8.2,
+      "targetY": 3.5,
+      "cameraY": 4.1,
+      "easing": "easeInOutCubic"
+    },
+    "overTheShoulder": {
+      "fov": 40,
+      "distanceStuds": 6,
+      "targetY": 4.1,
+      "cameraY": 4.3,
+      "shoulderOffset": 1.4
+    },
+    "closeUpReaction": {
+      "fov": 35,
+      "distanceStuds": 4.4,
+      "targetY": 4.55,
+      "cameraY": 4.5,
+      "easing": "easeOutCubic"
+    },
+    "lowAngleHero": {
+      "fov": 48,
+      "distanceStuds": 7.4,
+      "targetY": 3.8,
+      "cameraY": 1.4,
+      "easing": "easeOutCubic"
+    },
+    "overheadReveal": {
+      "fov": 52,
+      "distanceStuds": 13,
+      "targetY": 2,
+      "cameraY": 12.5,
+      "easing": "easeInOutCubic"
+    }
+  }
+}

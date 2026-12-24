@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "my-roblox-short",
+  "updatedAt": "2026-12-23",
+  "policy": {
+    "blockUnknownLicenses": true,
+    "requireVoiceConsent": true
+  },
+  "assets": [
+    {
+      "assetId": "rig-r6-procedural",
+      "type": "procedural-geometry",
+      "path": "src/engine/characters/r6Rig.ts",
+      "license": "original-procedural",
+      "author": "Project Generated",
+      "sha256": "procedural-runtime",
+      "notes": "Original blocky 6-part Three.js character geometry."
+    },
+    {
+      "assetId": "voice-narrator-example",
+      "type": "audio-voice",
+      "path": "audio/processed/narrator_stem.wav",
+      "license": "user-recorded-consented",
+      "author": "Replace with actual speaker or TTS provider terms",
+      "sha256": "pending-inspect-assets",
+      "consentConfirmed": true
+    }
+  ]
+}

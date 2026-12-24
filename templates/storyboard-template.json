@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Untitled Blocky Short",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "totalDurationSec": 6,
+  "shots": [
+    {
+      "shotId": "S01",
+      "sceneId": "s01-opening",
+      "startSec": 0,
+      "endSec": 2.5,
+      "location": "school-hallway",
+      "framing": "establishing-wide",
+      "cameraMotion": "slow-dolly-in",
+      "action": "Maya walks down the quiet hallway toward locker 14.",
+      "dialogueLineIds": [
+        "VO_01"
+      ],
+      "sfx": [
+        "footsteps_tile",
+        "locker_rattle"
+      ],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "S02",
+      "sceneId": "s01-opening",
+      "startSec": 2.5,
+      "endSec": 6,
+      "location": "school-hallway",
+      "framing": "close-up",
+      "cameraMotion": "subtle-push-in",
+      "action": "Locker 14 rattles again; Maya snaps her head toward it with surprised decal.",
+      "dialogueLineIds": [
+        "DLG_01"
+      ],
+      "sfx": [
+        "comedy_pause_tone"
+      ],
+      "transitionOut": "hard-cut"
+    }
+  ]
+}

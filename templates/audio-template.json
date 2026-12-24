@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampleRate": 48000,
+  "channels": 2,
+  "masterTarget": {
+    "integratedLufs": -15,
+    "truePeakDbtp": -1,
+    "lra": 9
+  },
+  "ducking": {
+    "enabled": true,
+    "duckDbUnderSpeech": -12,
+    "attackMs": 40,
+    "releaseMs": 320
+  },
+  "stems": {
+    "narrator": "audio/processed/narrator_stem.wav",
+    "dialogue": "audio/processed/dialogue_stem.wav",
+    "sfx": "audio/processed/sfx_stem.wav",
+    "ambience": "audio/processed/ambience_stem.wav",
+    "music": "audio/music/background_bed.wav"
+  },
+  "musicCues": [
+    {
+      "cueId": "MUS_01",
+      "assetRef": "audio/music/background_bed.wav",
+      "startSec": 0,
+      "endSec": 5.5,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.4,
+      "baseGainDb": -20
+    }
+  ],
+  "sfxCues": [
+    {
+      "cueId": "SFX_01",
+      "assetRef": "audio/sfx/locker_rattle.wav",
+      "atSec": 2.35,
+      "gainDb": -6
+    }
+  ]
+}

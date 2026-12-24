@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "my-roblox-short",
+  "title": "Untitled Blocky Short",
+  "seed": 4201,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "previewResolution": "1080x1920",
+  "finalResolution": "1440x2560",
+  "renderer": {
+    "primary": "Remotion",
+    "engine": "three-webgl2",
+    "optionalFallback": "hyperframes",
+    "physics": "Rapier"
+  },
+  "rigDefault": "R6",
+  "language": "en-US",
+  "durationSec": 30,
+  "storyboardRef": "storyboard.json",
+  "scenes": [
+    "scenes/s01-opening.json"
+  ],
+  "characters": [
+    "characters/narrator.json",
+    "characters/maya.json"
+  ],
+  "audio": {
+    "voiceoverRef": "audio/voiceover.json",
+    "dialogueRef": "audio/dialogue.json",
+    "mixRef": "audio/mix.json",
+    "masterWav": "audio/processed/master.wav"
+  },
+  "subtitles": {
+    "srt": "subtitles/captions.srt",
+    "vtt": "subtitles/captions.vtt",
+    "burnIn": true
+  },
+  "assetManifestRef": "asset-manifest.json",
+  "deliverables": [
+    "MP4",
+    "Editable Project",
+    "Storyboard",
+    "Voiceover",
+    "Dialogue",
+    "Subtitles",
+    "Asset Manifest",
+    "Render Report"
+  ]
+}

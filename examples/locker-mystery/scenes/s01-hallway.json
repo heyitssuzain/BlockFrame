@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "sceneId": "s01-hallway",
+  "seed": 9140,
+  "fps": 30,
+  "durationSec": 15.5,
+  "environment": {
+    "preset": "school-hallway",
+    "dimensions": { "width": 10, "height": 11, "depth": 48 },
+    "floorY": 0,
+    "removableWalls": ["wall_south"],
+    "modules": [
+      { "type": "locker-bay", "count": 5, "side": "west", "color": "#456896", "startZ": -15 },
+      { "type": "locker-bay", "count": 6, "side": "east", "color": "#456896", "startZ": -16 }
+    ]
+  },
+  "lighting": {
+    "preset": "school-interior",
+    "keyColor": "#f4f7ff",
+    "keyIntensity": 1.85,
+    "keyPosition": [5, 10, 10],
+    "hemiSky": "#e3ecff",
+    "hemiGround": "#8e8c84",
+    "hemiIntensity": 1.25,
+    "rimColor": "#ffd39b",
+    "rimIntensity": 0.65,
+    "exposure": 1.04
+  },
+  "actors": [
+    {
+      "actorId": "maya",
+      "characterRef": "characters/maya.json",
+      "rig": "R6",
+      "spawn": { "position": [-0.6, 0, -4.5], "rotationY": 165 },
+      "clips": [
+        { "clip": "idle", "startSec": 0, "endSec": 3.0, "speed": 1, "blendIn": 0.1 },
+        { "clip": "walk", "startSec": 3.0, "endSec": 6.5, "speed": 1, "blendIn": 0.2, "targetPosition": [-1.2, 0, -1.8] },
+        { "clip": "point", "startSec": 6.5, "endSec": 11.0, "speed": 1, "blendIn": 0.2 },
+        { "clip": "interact", "startSec": 11.0, "endSec": 15.5, "speed": 1, "blendIn": 0.2 }
+      ],
+      "expressions": [
+        { "atSec": 0, "face": "worried" },
+        { "atSec": 3.2, "face": "deadpan" },
+        { "atSec": 6.8, "face": "surprised" },
+        { "atSec": 11.4, "face": "neutral" }
+      ],
+      "lookTargets": []
+    },
+    {
+      "actorId": "devon",
+      "characterRef": "characters/devon.json",
+      "rig": "R6",
+      "spawn": { "position": [2.2, 0, -6.5], "rotationY": -155 },
+      "clips": [
+        { "clip": "idle", "startSec": 0, "endSec": 6.5, "speed": 1, "blendIn": 0.1 },
+        { "clip": "wave", "startSec": 6.5, "endSec": 11.0, "speed": 1, "blendIn": 0.2, "targetPosition": [1.5, 0, -2.0] },
+        { "clip": "idle", "startSec": 11.0, "endSec": 15.5, "speed": 1, "blendIn": 0.2 }
+      ],
+      "expressions": [
+        { "atSec": 0, "face": "smirk" },
+        { "atSec": 7.0, "face": "happy" },
+        { "atSec": 12.0, "face": "smirk" }
+      ],
+      "lookTargets": []
+    }
+  ],
+  "props": [
+    {
+      "propId": "locker-14",
+      "type": "hero-locker",
+      "position": [-3.75, 0, -2.5],
+      "rotationY": 90,
+      "color": "#d9534f",
+      "interactive": true,
+      "keyframes": [
+        { "t": 0, "doorOpenAngle": 25 },
+        { "t": 1.6, "doorOpenAngle": 55 },
+        { "t": 3.0, "doorOpenAngle": 18 }
+      ]
+    },
+    {
+      "propId": "pencil-hero",
+      "type": "pencil",
+      "position": [-2.7, 0.16, -2.1],
+      "rotationY": 24,
+      "scale": 1.15,
+      "interactive": true,
+      "keyframes": [
+        { "t": 0, "position": [-3.2, 0.16, -2.3], "rotationY": 10 },
+        { "t": 2.4, "position": [-1.8, 0.16, -1.6], "rotationY": 95 }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "startSec": 0,
+      "endSec": 3.0,
+      "type": "close-up",
+      "fov": 38,
+      "easing": "easeOutCubic",
+      "positionKeyframes": [
+        { "t": 0, "value": [1.8, 2.8, 2.8] },
+        { "t": 3.0, "value": [0.2, 2.2, 1.4] }
+      ],
+      "targetKeyframes": [
+        { "t": 0, "value": [-2.6, 1.4, -2.2] },
+        { "t": 3.0, "value": [-2.0, 0.5, -1.8] }
+      ],
+      "shakeIntensity": 0.08,
+      "transitionOut": "hard-cut"
+    },
+    {
+      "id": "S02",
+      "startSec": 3.0,
+      "endSec": 6.5,
+      "type": "establishing-wide",
+      "fov": 50,
+      "easing": "easeInOutCubic",
+      "positionKeyframes": [
+        { "t": 3.0, "value": [0.8, 5.2, 11.5] },
+        { "t": 6.5, "value": [0.4, 4.6, 7.6] }
+      ],
+      "targetKeyframes": [
+        { "t": 3.0, "value": [-0.5, 3.2, -3.5] },
+        { "t": 6.5, "value": [-0.8, 3.2, -2.5] }
+      ],
+      "shakeIntensity": 0.02,
+      "transitionOut": "hard-cut"
+    },
+    {
+      "id": "S03",
+      "startSec": 6.5,
+      "endSec": 11.0,
+      "type": "medium-dialogue",
+      "fov": 42,
+      "easing": "easeInOutCubic",
+      "positionKeyframes": [
+        { "t": 6.5, "value": [0.4, 4.2, 6.2] },
+        { "t": 11.0, "value": [0.2, 4.1, 5.4] }
+      ],
+      "targetKeyframes": [
+        { "t": 6.5, "value": [0.2, 3.4, -2.0] },
+        { "t": 11.0, "value": [0.1, 3.4, -2.0] }
+      ],
+      "shakeIntensity": 0.0,
+      "transitionOut": "hard-cut"
+    },
+    {
+      "id": "S04",
+      "startSec": 11.0,
+      "endSec": 15.5,
+      "type": "over-the-shoulder",
+      "fov": 40,
+      "easing": "easeInOutCubic",
+      "positionKeyframes": [
+        { "t": 11.0, "value": [2.2, 4.3, 2.4] },
+        { "t": 15.5, "value": [1.8, 4.2, 1.9] }
+      ],
+      "targetKeyframes": [
+        { "t": 11.0, "value": [-1.2, 3.5, -2.1] },
+        { "t": 15.5, "value": [-1.3, 3.4, -2.0] }
+      ],
+      "shakeIntensity": 0.04,
+      "transitionOut": "match-cut"
+    }
+  ],
+  "audioCues": [
+    { "id": "cue-pencil-roll", "atSec": 0.4, "sfxRef": "audio/sfx/pencil_roll.wav", "gainDb": -6 },
+    { "id": "cue-locker-creak", "atSec": 1.1, "sfxRef": "audio/sfx/locker_creak.wav", "gainDb": -8 },
+    { "id": "cue-footsteps", "atSec": 6.7, "sfxRef": "audio/sfx/footstep_tile.wav", "gainDb": -8 }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "narratorId": "narrator",
+  "language": "en-US",
+  "targetLoudnessLufs": -15,
+  "pronunciationDictionary": {
+    "Oakbrick": "OHK-brik",
+    "Bloxport": "BLOKS-port"
+  },
+  "segments": [
+    {
+      "lineId": "VO_01",
+      "sceneId": "s01-opening",
+      "startSec": 0.15,
+      "endSec": 2.35,
+      "text": "Locker fourteen had been welded shut since 2018.",
+      "direction": "intriguing, measured storyteller pace",
+      "audioPath": "audio/tts/VO_01.wav",
+      "isPlaceholder": false
+    }
+  ]
+}

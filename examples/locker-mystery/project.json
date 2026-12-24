@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "locker-mystery",
+  "title": "The Locker That Kept Returning My Pencil",
+  "seed": 9140,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "previewResolution": "1080x1920",
+  "finalResolution": "1080x1920",
+  "durationSec": 34,
+  "renderer": {
+    "primary": "ChromeWebGL2",
+    "engine": "three-webgl2",
+    "optionalFallback": "Remotion",
+    "physics": "Rapier"
+  },
+  "rigDefault": "R6",
+  "language": "en-US",
+  "storyboardRef": "storyboard.json",
+  "characters": [
+    "characters/maya.json",
+    "characters/devon.json"
+  ],
+  "scenes": [
+    "scenes/s01-hallway.json",
+    "scenes/s02-locker-reveal.json"
+  ],
+  "audio": {
+    "voiceoverRef": "audio/voiceover.json",
+    "dialogueRef": "audio/dialogue.json",
+    "mixRef": "audio/mix.json",
+    "masterWav": "audio/processed/master.wav"
+  },
+  "subtitles": {
+    "srt": "subtitles/captions.srt",
+    "vtt": "subtitles/captions.vtt",
+    "burnIn": true
+  },
+  "assetManifestRef": "asset-manifest.json",
+  "deliverables": [
+    "MP4",
+    "Editable Project",
+    "Storyboard",
+    "Voiceover",
+    "Dialogue",
+    "Subtitles",
+    "Asset Manifest",
+    "Render Report"
+  ]
+}

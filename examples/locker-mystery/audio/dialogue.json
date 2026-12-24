@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "language": "en-US",
+  "castingSheet": [
+    {
+      "speakerId": "maya",
+      "characterRef": "characters/maya.json",
+      "profile": "curious, upbeat, crisp conversational pacing",
+      "voiceSource": "tts-adapter-or-imported"
+    },
+    {
+      "speakerId": "devon",
+      "characterRef": "characters/devon.json",
+      "profile": "energetic, defensive, dry comedy",
+      "voiceSource": "tts-adapter-or-imported"
+    }
+  ],
+  "lines": [
+    {
+      "lineId": "DLG_01",
+      "speakerId": "devon",
+      "sceneId": "s01-hallway",
+      "startSec": 6.8,
+      "endSec": 10.6,
+      "text": "Relax, Maya. Nobody is haunting your math pencil.",
+      "direction": "casual smirk",
+      "audioPath": "audio/tts/DLG_01.wav",
+      "isPlaceholder": true
+    },
+    {
+      "lineId": "DLG_02",
+      "speakerId": "maya",
+      "sceneId": "s01-hallway",
+      "startSec": 11.4,
+      "endSec": 15.0,
+      "text": "Fine. Watch me drop it down the stairwell right now.",
+      "direction": "determined",
+      "audioPath": "audio/tts/DLG_02.wav",
+      "isPlaceholder": true
+    },
+    {
+      "lineId": "DLG_03",
+      "speakerId": "maya",
+      "sceneId": "s02-locker-reveal",
+      "startSec": 19.8,
+      "endSec": 23.6,
+      "text": "Wait a second... why are there TWO of them inside?",
+      "direction": "shocked gasp",
+      "audioPath": "audio/tts/DLG_03.wav",
+      "isPlaceholder": true
+    },
+    {
+      "lineId": "DLG_04",
+      "speakerId": "devon",
+      "sceneId": "s02-locker-reveal",
+      "startSec": 24.4,
+      "endSec": 29.0,
+      "text": "Okay fine! I bought a forty-pack and tried to prank you!",
+      "direction": "busted confession",
+      "audioPath": "audio/tts/DLG_04.wav",
+      "isPlaceholder": true
+    }
+  ]
+}

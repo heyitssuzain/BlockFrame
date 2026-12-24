@@ -1,0 +1,55 @@
+{
+  "name": "blockframe-roblox-cinematic-studio",
+  "version": "2.0.0",
+  "description": "Code-first procedural 3D Roblox-inspired cinematic Short production engine (Three.js + FFmpeg + optional Remotion).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "blockframe": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/bundle-browser.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cli": "tsx src/cli/index.ts",
+    "preview": "tsx src/cli/index.ts preview",
+    "validate:locker": "tsx scripts/validate-project.ts examples/locker-mystery/project.json --strict",
+    "inspect:locker": "tsx scripts/inspect-assets.ts examples/locker-mystery/asset-manifest.json",
+    "render:locker": "tsx src/cli/index.ts render examples/locker-mystery/project.json --quality preview"
+  },
+  "dependencies": {
+    "three": "^0.174.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/three": "^0.174.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.7"
+  },
+  "peerDependencies": {
+    "remotion": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/three": "^4.0.0",
+    "@react-three/fiber": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "remotion": { "optional": true },
+    "@remotion/cli": { "optional": true },
+    "@remotion/three": { "optional": true },
+    "@react-three/fiber": { "optional": true },
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  }
+}

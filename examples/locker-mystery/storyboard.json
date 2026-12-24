@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "The Locker That Kept Returning My Pencil",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "totalDurationSec": 34,
+  "shots": [
+    {
+      "shotId": "S01",
+      "startSec": 0,
+      "endSec": 3,
+      "framing": "close-up",
+      "cameraMotion": "snap-push",
+      "action": "Bright yellow pencil rolls back out of red locker 14 by itself.",
+      "dialogueLineIds": [
+        "VO_01"
+      ],
+      "sfx": [
+        "pencil_roll",
+        "locker_creak"
+      ],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "S02",
+      "startSec": 3,
+      "endSec": 6.5,
+      "framing": "establishing-wide",
+      "cameraMotion": "slow-dolly-in",
+      "action": "Maya stands in empty hallway holding a trash bag after already tossing the pencil twice.",
+      "dialogueLineIds": [
+        "VO_02"
+      ],
+      "sfx": [
+        "hallway_hum"
+      ],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "S03",
+      "startSec": 6.5,
+      "endSec": 11,
+      "framing": "medium-dialogue",
+      "cameraMotion": "static",
+      "action": "Devon walks up waving a notebook; insists she is imagining things.",
+      "dialogueLineIds": [
+        "DLG_01"
+      ],
+      "sfx": [
+        "footsteps_tile"
+      ],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "S04",
+      "startSec": 11,
+      "endSec": 15.5,
+      "framing": "over-the-shoulder",
+      "cameraMotion": "subtle-drift",
+      "action": "Maya drops the pencil down the hall stairwell chute on camera.",
+      "dialogueLineIds": [
+        "DLG_02"
+      ],
+      "sfx": [
+        "chute_clatter"
+      ],
+      "transitionOut": "match-cut"
+    },
+    {
+      "shotId": "S05",
+      "startSec": 15.5,
+      "endSec": 19.5,
+      "framing": "medium-dialogue",
+      "cameraMotion": "slow-push",
+      "action": "They walk straight back to locker 14. Brief silent pause.",
+      "dialogueLineIds": [],
+      "sfx": [
+        "locker_ping"
+      ],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "S06",
+      "startSec": 19.5,
+      "endSec": 24,
+      "framing": "close-up",
+      "cameraMotion": "whip-pan",
+      "action": "Locker door swings open revealing a tiny blocky note and TWO yellow pencils.",
+      "dialogueLineIds": [
+        "DLG_03"
+      ],
+      "sfx": [
+        "comedy_sting"
+      ],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "S07",
+      "startSec": 24,
+      "endSec": 29.5,
+      "framing": "low-angle-hero",
+      "cameraMotion": "orbit-25",
+      "action": "Camera pans up to reveal Devon’s backpack zipper bursting open with a 40-pack of identical pencils.",
+      "dialogueLineIds": [
+        "DLG_04"
+      ],
+      "sfx": [
+        "zipper_pop",
+        "pencil_cascade"
+      ],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "S08",
+      "startSec": 29.5,
+      "endSec": 34,
+      "framing": "close-up",
+      "cameraMotion": "slow-pull",
+      "action": "Maya stares deadpan at camera, blinks twice, and takes a pencil anyway.",
+      "dialogueLineIds": [
+        "VO_03"
+      ],
+      "sfx": [
+        "soft_chime"
+      ],
+      "transitionOut": "hard-cut"
+    }
+  ]
+}

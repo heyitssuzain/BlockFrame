@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "characterId": "devon",
+  "displayName": "Devon",
+  "role": "comic-relief",
+  "rig": "R6",
+  "appearance": {
+    "skinColor": "#c68642",
+    "shirtColor": "#2ea062",
+    "pantsColor": "#2b303a",
+    "shoeColor": "#e8ecf2",
+    "hairStyle": "short-spiky",
+    "hairColor": "#1b1c22",
+    "accessories": [
+      {
+        "type": "backpack",
+        "color": "#d9534f",
+        "mount": "torso-back"
+      },
+      {
+        "type": "cap",
+        "color": "#f0b429",
+        "mount": "head"
+      }
+    ],
+    "material": {
+      "roughness": 0.38,
+      "metalness": 0.04
+    }
+  },
+  "expressions": {
+    "defaultFace": "smirk",
+    "available": [
+      "neutral",
+      "happy",
+      "smirk",
+      "surprised",
+      "shocked",
+      "worried",
+      "angry",
+      "sad",
+      "blink",
+      "talk_a",
+      "talk_o",
+      "deadpan"
+    ]
+  },
+  "voiceBinding": {
+    "speakerId": "devon",
+    "delivery": "energetic, slightly defensive, dry comedic timing",
+    "providerVoiceRef": "RESOLVE_FROM_ENV_OR_IMPORT"
+  },
+  "continuityLocked": true
+}

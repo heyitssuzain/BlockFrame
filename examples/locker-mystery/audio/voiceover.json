@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "narratorId": "narrator",
+  "language": "en-US",
+  "targetLoudnessLufs": -15,
+  "pronunciationDictionary": {},
+  "segments": [
+    {
+      "lineId": "VO_01",
+      "sceneId": "s01-hallway",
+      "startSec": 0.15,
+      "endSec": 2.85,
+      "text": "My yellow pencil rolled out of locker fourteen again.",
+      "direction": "intriguing hook",
+      "audioPath": "audio/tts/VO_01.wav",
+      "isPlaceholder": true
+    },
+    {
+      "lineId": "VO_02",
+      "sceneId": "s01-hallway",
+      "startSec": 3.15,
+      "endSec": 6.25,
+      "text": "I had already thrown it away twice since first period.",
+      "direction": "dry disbelief",
+      "audioPath": "audio/tts/VO_02.wav",
+      "isPlaceholder": true
+    },
+    {
+      "lineId": "VO_03",
+      "sceneId": "s02-locker-reveal",
+      "startSec": 29.7,
+      "endSec": 33.4,
+      "text": "Free pencils for the semester? Honestly, I will allow it.",
+      "direction": "deadpan button",
+      "audioPath": "audio/tts/VO_03.wav",
+      "isPlaceholder": true
+    }
+  ]
+}

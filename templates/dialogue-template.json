@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "language": "en-US",
+  "castingSheet": [
+    {
+      "speakerId": "maya",
+      "characterRef": "characters/maya.json",
+      "profile": "curious, expressive, crisp conversational pacing",
+      "voiceSource": "tts-adapter-or-imported"
+    }
+  ],
+  "lines": [
+    {
+      "lineId": "DLG_01",
+      "speakerId": "maya",
+      "sceneId": "s01-opening",
+      "startSec": 2.8,
+      "endSec": 4.5,
+      "text": "Wait... wasn't that locker empty?",
+      "direction": "hushed surprise, quick beat before question",
+      "audioPath": "audio/tts/DLG_01.wav",
+      "isPlaceholder": false
+    }
+  ]
+}

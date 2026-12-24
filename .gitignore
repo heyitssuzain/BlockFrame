@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+*.log
+tmp/
+.cache/
+projects/
+examples/locker-mystery/renders/tmp/
+examples/locker-mystery/renders/.frames_tmp/
+
+# Internal build/audit notes (kept locally, not published)
+PROJECT_AUDIT.md
+IMPLEMENTATION_ROADMAP.md
+FEATURE_STATUS.md
+GENERATION_MANIFEST.json
