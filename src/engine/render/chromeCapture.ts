@@ -72,23 +72,24 @@ function buildRenderHtml(width: number, height: number, title: string): string {
   canvas { display: block; width: ${width}px; height: ${height}px; }
   #subtitle-layer {
     position: fixed;
-    left: 10%;
-    right: 10%;
-    bottom: 20%;
+    left: 8%;
+    right: 8%;
+    bottom: 9.5%;
     text-align: center;
     pointer-events: none;
     display: none;
   }
   #subtitle-box {
     display: inline-block;
-    background: rgba(15, 20, 30, 0.72);
+    background: rgba(12, 16, 26, 0.78);
     color: #f7f9fc;
-    padding: 0.4em 0.75em;
-    border-radius: 0.35em;
-    font-size: ${Math.round(Math.min(width, height) * 0.044)}px;
-    font-weight: 700;
-    line-height: 1.24;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    padding: 0.34em 0.68em;
+    border-radius: 0.38em;
+    font-size: ${Math.round(Math.min(width, height) * 0.04)}px;
+    font-weight: 800;
+    line-height: 1.22;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     white-space: pre-line;
   }
   #speaker-tag {

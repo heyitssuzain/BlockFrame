@@ -32,6 +32,8 @@ import { mixAudioTimeline, synthesizeProceduralAudio, type AudioMixTrack } from 
 import { renderProjectWithChrome, type ChromeRenderResult } from '../engine/render/chromeCapture.js';
 import { runProjectQa, type QaReport } from '../engine/qa/qaEngine.js';
 import { CAMERA_PRESETS } from '../engine/camera/cameraEngine.js';
+import { directScene, inferCoveragePattern } from '../engine/director/cinematicDirector.js';
+import { critiqueAndRefineScene } from '../engine/camera/previzAndCritique.js';
 
 /**
  * Project Orchestrator: creates, loads, validates, builds audio/subtitles,
@@ -184,7 +186,7 @@ export function createProjectFromPrompt(opts: CreateProjectOptions): LoadedProje
     });
 
     const cam = buildCameraKeyframesForBeat(beat.shotType, 0, beat.durationSec, [0, 0, -2.5]);
-    const sceneObj = SceneSchema.parse({
+    const rawSceneObj = SceneSchema.parse({
       schemaVersion: '1.0.0',
       sceneId: beat.sceneId,
       seed: seed + idx * 17,
@@ -216,7 +218,7 @@ export function createProjectFromPrompt(opts: CreateProjectOptions): LoadedProje
       props:
         beat.location === 'school-hallway'
           ? [
-              { propId: 'locker-14', type: 'hero-locker', position: [-3.9, 0, -2.5], rotationY: 90, color: '#d9534f', interactive: true },
+              { propId: 'locker-14', type: 'hero-locker', position: [-3.75, 0, -2.5], rotationY: 90, color: '#d9534f', interactive: true },
               { propId: 'hero-pencil', type: 'pencil', position: [-1.4, 0.14, -1.6], rotationY: 32, scale: 1.1, interactive: true },
             ]
           : [],
@@ -237,7 +239,19 @@ export function createProjectFromPrompt(opts: CreateProjectOptions): LoadedProje
       audioCues: [],
     });
 
-    writeJsonFile(path.join(rootDir, sceneRef), sceneObj);
+    // Direct scene with Cinematic Director (blocking, lookTargets, mood lighting, coverage)
+    const hasRevealProp = rawSceneObj.props.some((p) => p.interactive);
+    const { directedScene } = directScene(rawSceneObj, {
+      genre: story.genre,
+      coveragePattern: inferCoveragePattern(story.genre, rawSceneObj.actors.length, hasRevealProp, beat.act),
+      aspect: aspectRatio === '16:9' ? 16 / 9 : aspectRatio === '1:1' ? 1 : 9 / 16,
+      reblockActors: true,
+    });
+    const { refinedScene } = critiqueAndRefineScene(directedScene, undefined, {
+      aspect: aspectRatio === '16:9' ? 16 / 9 : aspectRatio === '1:1' ? 1 : 9 / 16,
+    });
+
+    writeJsonFile(path.join(rootDir, sceneRef), refinedScene);
 
     for (const d of beat.dialogue) {
       const start = Number((globalCursor + 0.25).toFixed(3));

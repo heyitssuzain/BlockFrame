@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "characterId": "maya",
+  "displayName": "Maya",
+  "role": "protagonist",
+  "rig": "R6",
+  "appearance": {
+    "skinColor": "#f1c27d",
+    "shirtColor": "#2d6cdf",
+    "pantsColor": "#222936",
+    "shoeColor": "#1d222c",
+    "hairStyle": "bob-blocky",
+    "hairColor": "#251a14",
+    "accessories": [
+      { "type": "backpack", "color": "#e07a3f", "mount": "torso-back" },
+      { "type": "watch", "color": "#383e4a", "mount": "left-hand" }
+    ],
+    "material": { "roughness": 0.36, "metalness": 0.04 }
+  },
+  "expressions": {
+    "defaultFace": "neutral",
+    "available": ["neutral", "happy", "smirk", "surprised", "shocked", "worried", "angry", "sad", "blink", "talk_a", "talk_o", "deadpan"]
+  },
+  "voiceBinding": {
+    "speakerId": "maya",
+    "delivery": "curious, crisp, slightly dramatic",
+    "providerVoiceRef": "RESOLVE_FROM_ENV_OR_IMPORT"
+  },
+  "continuityLocked": true
+}

@@ -121,19 +121,40 @@ export function evaluateSceneFrame(
   fps: number
 ): EvaluatedCameraState {
   const t = Math.max(0, Math.min(ctx.sceneData.durationSec, frameIndex / fps));
+  interpolatePropKeyframes(ctx, t);
+
+  // Build world lookup table of actors (estimated/previous position) + props for lookTargets
+  const lookPositions = new Map<string, Vec3>();
+  for (const propSpec of ctx.sceneData.props) {
+    const obj = ctx.environment.props.get(propSpec.propId);
+    if (obj) {
+      const targetY = propSpec.type === 'hero-locker' ? 3.9 : obj.position.y + 0.35;
+      lookPositions.set(propSpec.propId, [obj.position.x, targetY, obj.position.z]);
+    }
+  }
+  for (const actorSpec of ctx.sceneData.actors) {
+    const rig = ctx.actors.get(actorSpec.actorId);
+    const p = rig
+      ? ([rig.root.position.x, rig.root.position.y + 4.4, rig.root.position.z] as Vec3)
+      : ([actorSpec.spawn.position[0], actorSpec.spawn.position[1] + 4.4, actorSpec.spawn.position[2]] as Vec3);
+    lookPositions.set(actorSpec.actorId, p);
+  }
+
   const actorPositions = new Map<string, Vec3>();
+  const actorRotationsYDeg = new Map<string, number>();
 
   for (const actorSpec of ctx.sceneData.actors) {
     const rig = ctx.actors.get(actorSpec.actorId);
     if (!rig) continue;
     const defaultFace = ctx.actorDefaultFaces.get(actorSpec.actorId) ?? 'neutral';
-    evaluateActorAtTime(rig, actorSpec, t, defaultFace, ctx.sceneData.seed);
+    evaluateActorAtTime(rig, actorSpec, t, defaultFace, ctx.sceneData.seed, lookPositions);
     actorPositions.set(actorSpec.actorId, [rig.root.position.x, rig.root.position.y, rig.root.position.z]);
+    actorRotationsYDeg.set(actorSpec.actorId, THREE.MathUtils.radToDeg(rig.root.rotation.y));
+    lookPositions.set(actorSpec.actorId, [rig.root.position.x, rig.root.position.y + 4.4, rig.root.position.z]);
   }
 
-  interpolatePropKeyframes(ctx, t);
-
-  const camState = evaluateCameraAtTime(ctx.sceneData.shots, t, actorPositions);
+  // Ensure camera target resolves fresh positions after actor movement
+  const camState = evaluateCameraAtTime(ctx.sceneData.shots, t, actorPositions, actorRotationsYDeg);
   applyCameraToThree(ctx.camera, camState);
   return camState;
 }

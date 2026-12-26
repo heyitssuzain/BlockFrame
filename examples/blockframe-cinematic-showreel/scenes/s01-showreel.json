@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "1.0.0",
+  "sceneId": "s01-showreel",
+  "seed": 2026,
+  "fps": 30,
+  "durationSec": 15.0,
+  "environment": {
+    "preset": "school-hallway",
+    "dimensions": { "width": 10, "height": 11, "depth": 48 },
+    "floorY": 0,
+    "removableWalls": ["wall_south"],
+    "modules": [
+      { "type": "locker-bay", "count": 5, "side": "west", "color": "#456896", "startZ": -15 },
+      { "type": "locker-bay", "count": 6, "side": "east", "color": "#456896", "startZ": -16 }
+    ]
+  },
+  "lighting": {
+    "preset": "mystery",
+    "mood": "mysterious",
+    "locationId": "school-hallway-main",
+    "keyColor": "#dbeaff",
+    "keyIntensity": 2.35,
+    "keyPosition": [5, 11, 10],
+    "hemiSky": "#82a0cf",
+    "hemiGround": "#3f4657",
+    "hemiIntensity": 0.9,
+    "rimColor": "#ffc270",
+    "rimIntensity": 1.2,
+    "rimPosition": [-6, 8, -11],
+    "practicalLights": [
+      {
+        "id": "locker-warm-pool",
+        "kind": "point",
+        "color": "#ffd28a",
+        "intensity": 34,
+        "position": [-1.8, 7.0, -2.0],
+        "distance": 18,
+        "decay": 1.6,
+        "castShadow": false
+      },
+      {
+        "id": "locker-interior-glow",
+        "kind": "point",
+        "color": "#fff0c4",
+        "intensity": 18,
+        "position": [-2.65, 5.1, -2.5],
+        "distance": 7.5,
+        "decay": 1.75,
+        "castShadow": false
+      },
+      {
+        "id": "hallway-cool-depth",
+        "kind": "point",
+        "color": "#8cb8f5",
+        "intensity": 22,
+        "position": [0.2, 8.4, -15.5],
+        "distance": 24,
+        "decay": 1.65,
+        "castShadow": false
+      }
+    ],
+    "fog": { "color": "#1b2840", "near": 22, "far": 72 },
+    "exposure": 1.09
+  },
+  "actors": [
+    {
+      "actorId": "maya",
+      "characterRef": "characters/maya.json",
+      "rig": "R6",
+      "spawn": { "position": [-0.95, 0, -0.55], "rotationY": 162 },
+      "blockingRole": "hero",
+      "screenSide": "left",
+      "moveAlongDirection": false,
+      "clips": [
+        { "clip": "idle", "startSec": 0, "endSec": 4.2, "speed": 1, "blendIn": 0.1 },
+        { "clip": "point", "startSec": 4.2, "endSec": 6.2, "speed": 1, "blendIn": 0.2 },
+        { "clip": "interact", "startSec": 6.2, "endSec": 8.6, "speed": 1, "blendIn": 0.2 },
+        { "clip": "surprised", "startSec": 10.6, "endSec": 12.8, "speed": 1, "blendIn": 0.12 },
+        { "clip": "idle", "startSec": 12.8, "endSec": 15.0, "speed": 1, "blendIn": 0.25 }
+      ],
+      "expressions": [
+        { "atSec": 0, "face": "worried" },
+        { "atSec": 4.2, "face": "angry" },
+        { "atSec": 6.3, "face": "neutral" },
+        { "atSec": 10.6, "face": "shocked" },
+        { "atSec": 12.8, "face": "deadpan" }
+      ],
+      "lookTargets": [
+        { "startSec": 0, "endSec": 4.2, "targetId": "locker-14" },
+        { "startSec": 4.2, "endSec": 8.4, "targetId": "devon" },
+        { "startSec": 8.4, "endSec": 10.8, "targetId": "locker-14" },
+        { "startSec": 10.8, "endSec": 15.0, "targetId": "devon" }
+      ]
+    },
+    {
+      "actorId": "devon",
+      "characterRef": "characters/devon.json",
+      "rig": "R6",
+      "spawn": { "position": [1.85, 0, -0.75], "rotationY": -152 },
+      "blockingRole": "partner",
+      "screenSide": "right",
+      "moveAlongDirection": false,
+      "clips": [
+        { "clip": "idle", "startSec": 0, "endSec": 6.2, "speed": 1, "blendIn": 0.1 },
+        { "clip": "talk", "startSec": 6.2, "endSec": 8.4, "speed": 1, "blendIn": 0.2 },
+        { "clip": "crouch", "startSec": 10.8, "endSec": 12.8, "speed": 1, "blendIn": 0.22 },
+        { "clip": "idle", "startSec": 12.8, "endSec": 15.0, "speed": 1, "blendIn": 0.22 }
+      ],
+      "expressions": [
+        { "atSec": 0, "face": "smirk" },
+        { "atSec": 10.8, "face": "worried" },
+        { "atSec": 12.9, "face": "happy" }
+      ],
+      "lookTargets": [
+        { "startSec": 0, "endSec": 8.4, "targetId": "maya" },
+        { "startSec": 8.4, "endSec": 11.2, "targetId": "locker-14" },
+        { "startSec": 11.2, "endSec": 15.0, "targetId": "maya" }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "propId": "locker-14",
+      "type": "hero-locker",
+      "position": [-3.75, 0, -2.5],
+      "rotationY": 90,
+      "color": "#d9534f",
+      "interactive": true,
+      "keyframes": [
+        { "t": 0, "doorOpenAngle": 18 },
+        { "t": 3.4, "doorOpenAngle": 34 },
+        { "t": 7.4, "doorOpenAngle": 14 },
+        { "t": 8.4, "doorOpenAngle": 24 },
+        { "t": 9.3, "doorOpenAngle": 94 },
+        { "t": 15.0, "doorOpenAngle": 94 }
+      ]
+    },
+    {
+      "propId": "pencil-clue",
+      "type": "pencil",
+      "position": [-1.45, 0.14, 1.55],
+      "rotationY": 18,
+      "scale": 1.05,
+      "interactive": true,
+      "keyframes": [
+        { "t": 0, "position": [-2.05, 0.14, 1.25], "rotationY": 12 },
+        { "t": 2.4, "position": [-1.55, 0.14, 1.55], "rotationY": 24 },
+        { "t": 4.2, "position": [-0.85, 0.14, 1.85], "rotationY": 42 },
+        { "t": 15.0, "position": [-0.85, 0.14, 1.85], "rotationY": 42 }
+      ]
+    },
+    {
+      "propId": "pencil-twin-1",
+      "type": "pencil",
+      "position": [-3.28, 4.5, -2.1],
+      "rotationY": 80,
+      "scale": 0.72,
+      "interactive": true
+    },
+    {
+      "propId": "pencil-twin-2",
+      "type": "pencil",
+      "position": [-3.28, 4.5, -2.92],
+      "rotationY": 100,
+      "scale": 0.72,
+      "interactive": true
+    }
+  ],
+  "shots": [
+    {
+      "id": "SR01",
+      "startSec": 0.0,
+      "endSec": 2.4,
+      "type": "establishing-wide",
+      "shotSize": "establishing-wide",
+      "angle": "three-quarter",
+      "composition": "leading-lines",
+      "movement": "dolly-in",
+      "fov": 52,
+      "easing": "easeInOutCubic",
+      "positionKeyframes": [
+        { "t": 0.0, "value": [0.95, 5.0, 14.2] },
+        { "t": 2.4, "value": [0.7, 4.8, 12.0] }
+      ],
+      "targetKeyframes": [
+        { "t": 0.0, "value": [0.15, 3.1, -1.2] },
+        { "t": 2.4, "value": [0.1, 3.15, -1.1] }
+      ],
+      "shakeIntensity": 0.0,
+      "transitionOut": "cut-on-action",
+      "dominantSubjectId": "maya",
+      "axisId": "axis_locker14",
+      "presetId": "est_corridor_depth",
+      "purpose": "Establish hallway depth, leading lines, Locker #14 glow, and both actors separated cleanly."
+    },
+    {
+      "id": "SR02",
+      "startSec": 2.4,
+      "endSec": 4.2,
+      "type": "insert",
+      "shotSize": "insert",
+      "angle": "high-angle",
+      "composition": "center",
+      "movement": "dolly-in",
+      "fov": 44,
+      "easing": "easeOutCubic",
+      "positionKeyframes": [
+        { "t": 2.4, "value": [0.2, 3.1, 6.2] },
+        { "t": 4.2, "value": [0.05, 2.85, 5.4] }
+      ],
+      "targetKeyframes": [
+        { "t": 2.4, "value": [-1.25, 0.2, 1.55] },
+        { "t": 4.2, "value": [-0.95, 0.2, 1.8] }
+      ],
+      "shakeIntensity": 0.0,
+      "transitionOut": "reaction-cut",
+      "dominantSubjectId": "pencil-clue",
+      "revealPropId": "pencil-clue",
+      "presetId": "disc_clue_insert",
+      "purpose": "Clean clue insert framing the entire rolling yellow pencil above the subtitle band."
+    },
+    {
+      "id": "SR03",
+      "startSec": 4.2,
+      "endSec": 6.2,
+      "type": "medium",
+      "shotSize": "medium",
+      "angle": "three-quarter",
+      "composition": "rule-of-thirds-left",
+      "movement": "dolly-in",
+      "fov": 44,
+      "easing": "easeInOutCubic",
+      "positionKeyframes": [
+        { "t": 4.2, "value": [-0.35, 4.15, 7.6] },
+        { "t": 6.2, "value": [-0.45, 4.1, 6.7] }
+      ],
+      "targetKeyframes": [
+        { "t": 4.2, "value": [-0.85, 3.55, -0.55] },
+        { "t": 6.2, "value": [-0.88, 3.6, -0.55] }
+      ],
+      "shakeIntensity": 0.0,
+      "transitionOut": "hard-cut",
+      "dominantSubjectId": "maya",
+      "axisId": "axis_locker14",
+      "presetId": "dlg_medium_speaker",
+      "purpose": "Three-quarter medium shot on Maya unobstructed with clean look room toward Devon."
+    },
+    {
+      "id": "SR04",
+      "startSec": 6.2,
+      "endSec": 8.4,
+      "type": "over-the-shoulder",
+      "shotSize": "over-the-shoulder",
+      "angle": "three-quarter",
+      "composition": "foreground-frame",
+      "movement": "ots-drift",
+      "fov": 44,
+      "easing": "smoothDamp",
+      "positionKeyframes": [
+        { "t": 6.2, "value": [2.15, 4.35, 5.2] },
+        { "t": 8.4, "value": [1.85, 4.3, 4.5] }
+      ],
+      "targetKeyframes": [
+        { "t": 6.2, "value": [-0.95, 3.7, -0.55] },
+        { "t": 8.4, "value": [-0.95, 3.75, -0.55] }
+      ],
+      "shakeIntensity": 0.0,
+      "transitionOut": "match-cut",
+      "dominantSubjectId": "maya",
+      "axisId": "axis_locker14",
+      "presetId": "dlg_ots_right",
+      "purpose": "Layered OTS framing Maya unobstructed on the left-center third past Devon's right-edge shoulder."
+    },
+    {
+      "id": "SR05",
+      "startSec": 8.4,
+      "endSec": 10.8,
+      "type": "medium-close-up",
+      "shotSize": "medium-close-up",
+      "angle": "three-quarter",
+      "composition": "layered",
+      "movement": "push-in-reveal",
+      "fov": 46,
+      "easing": "easeOutCubic",
+      "positionKeyframes": [
+        { "t": 8.4, "value": [1.25, 5.15, -5.6] },
+        { "t": 10.8, "value": [0.35, 5.05, -4.75] }
+      ],
+      "targetKeyframes": [
+        { "t": 8.4, "value": [-3.35, 4.45, -2.5] },
+        { "t": 10.8, "value": [-3.3, 4.48, -2.5] }
+      ],
+      "shakeIntensity": 0.04,
+      "transitionOut": "reaction-cut",
+      "dominantSubjectId": "pencil-twin-1",
+      "revealPropId": "pencil-twin-1",
+      "presetId": "rev_door_swing",
+      "purpose": "Unobstructed open-side reveal clearly framing TWO distinct yellow pencils inside Locker #14."
+    },
+    {
+      "id": "SR06",
+      "startSec": 10.8,
+      "endSec": 12.8,
+      "type": "close-up",
+      "shotSize": "close-up",
+      "angle": "three-quarter",
+      "composition": "subject-isolation",
+      "movement": "push-in-reveal",
+      "fov": 41,
+      "easing": "easeOutExpo",
+      "positionKeyframes": [
+        { "t": 10.8, "value": [-0.35, 4.45, 6.2] },
+        { "t": 12.8, "value": [-0.45, 4.42, 5.15] }
+      ],
+      "targetKeyframes": [
+        { "t": 10.8, "value": [-0.95, 4.1, -0.55] },
+        { "t": 12.8, "value": [-0.95, 4.15, -0.55] }
+      ],
+      "shakeIntensity": 0.09,
+      "transitionOut": "hard-cut",
+      "dominantSubjectId": "maya",
+      "presetId": "rxn_shock_push",
+      "purpose": "Fast ease-out push onto Maya's clean, unobstructed shocked reaction expression."
+    },
+    {
+      "id": "SR07",
+      "startSec": 12.8,
+      "endSec": 15.0,
+      "type": "two-shot",
+      "shotSize": "two-shot",
+      "angle": "eye-level",
+      "composition": "balanced",
+      "movement": "pull-back-reveal",
+      "fov": 50,
+      "easing": "easeInOutCubic",
+      "positionKeyframes": [
+        { "t": 12.8, "value": [0.45, 4.15, 11.4] },
+        { "t": 15.0, "value": [0.55, 4.35, 13.8] }
+      ],
+      "targetKeyframes": [
+        { "t": 12.8, "value": [0.35, 3.2, -0.7] },
+        { "t": 15.0, "value": [0.3, 3.15, -0.8] }
+      ],
+      "shakeIntensity": 0.0,
+      "transitionOut": "fade-black",
+      "dominantSubjectId": "maya",
+      "axisId": "axis_locker14",
+      "presetId": "end_resolution_pullback",
+      "purpose": "Calm closing pull-back button cleanly framing deadpan Maya and smiling Devon side-by-side."
+    }
+  ],
+  "audioCues": [
+    { "id": "cue-pencil-roll", "atSec": 2.4, "sfxRef": "audio/sfx/pencil_roll.wav", "gainDb": -7 },
+    { "id": "cue-footsteps", "atSec": 4.3, "sfxRef": "audio/sfx/footstep_tile.wav", "gainDb": -9 },
+    { "id": "cue-locker-creak", "atSec": 8.4, "sfxRef": "audio/sfx/locker_creak.wav", "gainDb": -6 },
+    { "id": "cue-tension-ping", "atSec": 9.3, "sfxRef": "audio/sfx/tension_ping.wav", "gainDb": -7 },
+    { "id": "cue-comedy-sting", "atSec": 10.8, "sfxRef": "audio/sfx/comedy_sting.wav", "gainDb": -5 },
+    { "id": "cue-soft-chime", "atSec": 13.0, "sfxRef": "audio/sfx/soft_chime.wav", "gainDb": -6 }
+  ]
+}

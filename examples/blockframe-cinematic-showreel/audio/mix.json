@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "sampleRate": 48000,
+  "channels": 2,
+  "masterTarget": { "integratedLufs": -15, "truePeakDbtp": -1, "lra": 9 },
+  "ducking": { "enabled": true, "duckDbUnderSpeech": -12, "attackMs": 40, "releaseMs": 320 },
+  "stems": {},
+  "musicCues": [],
+  "sfxCues": [],
+  "ambienceCues": []
+}

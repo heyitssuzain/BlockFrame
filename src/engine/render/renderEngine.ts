@@ -70,7 +70,7 @@ export function encodeImageSequenceToMp4(opts: {
 
   const vFilters: string[] = [];
   if (opts.width && opts.height) {
-    vFilters.push(`scale=${opts.width}:${opts.height}:flags=lanczos:in_range=full:out_range=tv`);
+    vFilters.push(`scale=${opts.width}:${opts.height}:flags=lanczos:in_range=full:out_range=tv:out_color_matrix=bt709`);
   }
   vFilters.push('format=yuv420p');
   if (vFilters.length > 0) {
@@ -84,6 +84,9 @@ export function encodeImageSequenceToMp4(opts: {
     '-profile:v', 'high',
     '-pix_fmt', 'yuv420p',
     '-color_range', 'tv',
+    '-colorspace', 'bt709',
+    '-color_primaries', 'bt709',
+    '-color_trc', 'bt709',
     '-c:a', 'aac',
     '-b:a', q.audioBitrate,
     '-ar', '48000',

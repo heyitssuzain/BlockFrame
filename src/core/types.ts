@@ -5,14 +5,20 @@ import {
   AspectRatioSchema,
   AssetManifestSchema,
   AudioMixSchema,
+  CameraAngleSchema,
   CameraEasingSchema,
+  CameraMovementTypeSchema,
   CameraShotSchema,
+  CameraShotSizeSchema,
   CharacterSchema,
+  CompositionRuleSchema,
   DialogueLineSchema,
   DialogueManifestSchema,
   EnvironmentPresetSchema,
   FaceExpressionSchema,
+  LightingMoodSchema,
   LightingPresetSchema,
+  PracticalLightSchema,
   ProjectSchema,
   QualityTierSchema,
   RigTypeSchema,
@@ -21,6 +27,7 @@ import {
   SceneLightingSchema,
   ScenePropSchema,
   SceneSchema,
+  ShotDirectorNoteSchema,
   StoryboardSchema,
   StoryboardShotSchema,
   StoryGenreSchema,
@@ -40,7 +47,14 @@ export type FaceExpression = z.infer<typeof FaceExpressionSchema>;
 export type AnimationClipName = z.infer<typeof AnimationClipNameSchema>;
 export type EnvironmentPreset = z.infer<typeof EnvironmentPresetSchema>;
 export type LightingPreset = z.infer<typeof LightingPresetSchema>;
+export type LightingMood = z.infer<typeof LightingMoodSchema>;
+export type PracticalLightSpec = z.infer<typeof PracticalLightSchema>;
 export type CameraEasing = z.infer<typeof CameraEasingSchema>;
+export type CameraShotSize = z.infer<typeof CameraShotSizeSchema>;
+export type CameraAngle = z.infer<typeof CameraAngleSchema>;
+export type CompositionRule = z.infer<typeof CompositionRuleSchema>;
+export type CameraMovementType = z.infer<typeof CameraMovementTypeSchema>;
+export type ShotDirectorNote = z.infer<typeof ShotDirectorNoteSchema>;
 export type TransitionType = z.infer<typeof TransitionTypeSchema>;
 export type AccessorySpec = z.infer<typeof AccessorySchema>;
 export type CharacterSpec = z.infer<typeof CharacterSchema>;

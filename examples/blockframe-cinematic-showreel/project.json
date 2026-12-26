@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "2.0.0",
+  "projectId": "blockframe-cinematic-showreel",
+  "title": "BLOCKFRAME Cinematic Showreel — Locker 14",
+  "seed": 2026,
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "previewResolution": "540x960",
+  "finalResolution": "1080x1920",
+  "durationSec": 15.0,
+  "renderer": {
+    "primary": "ChromeWebGL2",
+    "engine": "three-webgl2",
+    "optionalFallback": "Remotion"
+  },
+  "rigDefault": "R6",
+  "language": "en-US",
+  "storyboardRef": "storyboard.json",
+  "characters": [
+    "characters/maya.json",
+    "characters/devon.json"
+  ],
+  "scenes": [
+    "scenes/s01-showreel.json"
+  ],
+  "audio": {
+    "voiceoverRef": "audio/voiceover.json",
+    "dialogueRef": "audio/dialogue.json",
+    "mixRef": "audio/mix.json",
+    "masterWav": "audio/processed/master.wav"
+  },
+  "subtitles": {
+    "srt": "subtitles/captions.srt",
+    "vtt": "subtitles/captions.vtt",
+    "burnIn": true
+  },
+  "assetManifestRef": "asset-manifest.json"
+}

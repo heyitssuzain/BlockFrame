@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "narratorId": "narrator",
+  "language": "en-US",
+  "targetLoudnessLufs": -15,
+  "pronunciationDictionary": {},
+  "segments": [
+    {
+      "lineId": "VO_01",
+      "sceneId": "s01-showreel",
+      "startSec": 0.2,
+      "endSec": 3.9,
+      "text": "In this hallway, Locker fourteen never stays empty.",
+      "direction": "mysterious, deadpan",
+      "audioPath": "audio/tts/VO_01.wav",
+      "isPlaceholder": true
+    },
+    {
+      "lineId": "VO_02",
+      "sceneId": "s01-showreel",
+      "startSec": 12.9,
+      "endSec": 14.8,
+      "text": "Devon still insists he borrowed nothing.",
+      "direction": "deadpan button",
+      "audioPath": "audio/tts/VO_02.wav",
+      "isPlaceholder": true
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import type {
 } from '../../core/types.js';
 import type { BuiltCharacterRig } from '../characters/characterBuilder.js';
 import { clampDeg, R15_JOINT_LIMITS } from '../characters/rigDefs.js';
+import { computeFacingYawDeg, shortestAngleDeltaDeg } from '../camera/blockingEngine.js';
 
 /**
  * Pure deterministic animation engine supporting 15 clips on BOTH R6 and R15 rigs,
@@ -380,24 +381,48 @@ export function evaluateActorAtTime(
   actor: SceneActor,
   t: number,
   defaultFace: FaceExpression = 'neutral',
-  seed = 101
+  seed = 101,
+  lookPositions?: Map<string, Vec3>
 ): CharacterPose {
   // Position interpolation if any clip provides targetPosition
   let pos: Vec3 = [...actor.spawn.position];
   let rotY = actor.spawn.rotationY;
+  let movingHeading: number | null = null;
+  let moveBlend = 0;
 
   for (const clipTrack of actor.clips ?? []) {
     if (!clipTrack.targetPosition) continue;
     if (t >= clipTrack.endSec) {
+      if (actor.moveAlongDirection !== false && (clipTrack.clip === 'walk' || clipTrack.clip === 'run')) {
+        const dist = Math.hypot(clipTrack.targetPosition[0] - pos[0], clipTrack.targetPosition[2] - pos[2]);
+        if (dist > 0.25) {
+          movingHeading = computeFacingYawDeg(pos, clipTrack.targetPosition);
+          moveBlend = 0.6;
+        }
+      }
       pos = [...clipTrack.targetPosition];
     } else if (t > clipTrack.startSec) {
       const u = (t - clipTrack.startSec) / Math.max(0.001, clipTrack.endSec - clipTrack.startSec);
+      // Gentle ease-in-out on locomotion paths
+      const smoothU = u * u * (3 - 2 * u);
+      if (actor.moveAlongDirection !== false && (clipTrack.clip === 'walk' || clipTrack.clip === 'run')) {
+        const dist = Math.hypot(clipTrack.targetPosition[0] - pos[0], clipTrack.targetPosition[2] - pos[2]);
+        if (dist > 0.25) {
+          movingHeading = computeFacingYawDeg(pos, clipTrack.targetPosition);
+          moveBlend = Math.min(1, u * 4.0) * (1 - Math.max(0, (u - 0.85) / 0.15) * 0.4);
+        }
+      }
       pos = [
-        pos[0] + (clipTrack.targetPosition[0] - pos[0]) * u,
-        pos[1] + (clipTrack.targetPosition[1] - pos[1]) * u,
-        pos[2] + (clipTrack.targetPosition[2] - pos[2]) * u,
+        pos[0] + (clipTrack.targetPosition[0] - pos[0]) * smoothU,
+        pos[1] + (clipTrack.targetPosition[1] - pos[1]) * smoothU,
+        pos[2] + (clipTrack.targetPosition[2] - pos[2]) * smoothU,
       ];
     }
+  }
+
+  // Smoothly turn body toward active walk/run direction when requested
+  if (movingHeading !== null && actor.moveAlongDirection) {
+    rotY = actor.spawn.rotationY + shortestAngleDeltaDeg(actor.spawn.rotationY, movingHeading) * moveBlend;
   }
 
   rig.root.position.set(pos[0], pos[1], pos[2]);
@@ -414,6 +439,29 @@ export function evaluateActorAtTime(
       const blendIn = tr.blendIn ?? 0.15;
       const w = blendIn > 0 ? Math.min(1, localT / blendIn) : 1;
       pose = blendPoses(pose, trackPose, w);
+    }
+  }
+
+  // Honor actor.lookTargets for natural eyeline & head tracking toward partners/props
+  if (lookPositions && actor.lookTargets && actor.lookTargets.length > 0) {
+    for (const lt of actor.lookTargets) {
+      if (t >= lt.startSec && t <= lt.endSec) {
+        const targetPos = lookPositions.get(lt.targetId);
+        if (targetPos) {
+          const desiredYaw = computeFacingYawDeg(pos, targetPos);
+          const relYaw = shortestAngleDeltaDeg(rotY, desiredYaw);
+          const dy = targetPos[1] - (pos[1] + 4.4);
+          const distXZ = Math.max(0.5, Math.hypot(targetPos[0] - pos[0], targetPos[2] - pos[2]));
+          const pitchDeg = THREE.MathUtils.radToDeg(Math.atan2(dy, distXZ));
+          const inBlend = Math.min(1, (t - lt.startSec) / 0.25);
+          const outBlend = Math.min(1, (lt.endSec - t) / 0.25);
+          const w = Math.max(0, Math.min(inBlend, outBlend));
+          pose.head.y += clampDeg(relYaw, -58, 58) * w * 0.85;
+          pose.head.x += clampDeg(pitchDeg, -14, 22) * w * 0.55;
+          pose.torso.y += clampDeg(relYaw, -24, 24) * w * 0.25;
+        }
+        break;
+      }
     }
   }
 

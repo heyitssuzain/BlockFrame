@@ -5,6 +5,7 @@ export * from './engine/lighting/index.js';
 export * from './engine/world/index.js';
 export * from './engine/animation/index.js';
 export * from './engine/camera/index.js';
+export * from './engine/director/index.js';
 export * from './engine/scene/index.js';
 export * from './engine/voiceover/index.js';
 export * from './engine/audio/index.js';

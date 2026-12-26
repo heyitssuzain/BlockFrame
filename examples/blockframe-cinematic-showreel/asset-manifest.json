@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "blockframe-cinematic-showreel",
+  "updatedAt": "2026-12-26",
+  "policy": {
+    "blockUnknownLicenses": true,
+    "requireVoiceConsent": true
+  },
+  "assets": [
+    {
+      "assetId": "rig-procedural",
+      "type": "procedural-geometry",
+      "path": "src/engine/characters/characterBuilder.ts",
+      "license": "original-procedural",
+      "author": "BLOCKFRAME",
+      "sha256": "procedural-runtime"
+    },
+    {
+      "assetId": "world-procedural",
+      "type": "procedural-geometry",
+      "path": "src/engine/world/environmentBuilder.ts",
+      "license": "original-procedural",
+      "author": "BLOCKFRAME",
+      "sha256": "procedural-runtime"
+    },
+    {
+      "assetId": "audio-master-wav",
+      "type": "audio-mix",
+      "path": "audio/processed/master.wav",
+      "license": "original-procedural",
+      "author": "BLOCKFRAME Audio Engine",
+      "sha256": "48d4273ed45cad78beb1d5f2fc405afdc38535c2391bb6ba929068d2a4423376"
+    }
+  ]
+}

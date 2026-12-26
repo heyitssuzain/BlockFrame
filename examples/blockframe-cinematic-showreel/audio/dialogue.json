@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "language": "en-US",
+  "castingSheet": [
+    { "speakerId": "maya", "characterRef": "characters/maya.json", "profile": "curious, crisp", "voiceSource": "tts-adapter-or-imported" },
+    { "speakerId": "devon", "characterRef": "characters/devon.json", "profile": "playful, dry humor", "voiceSource": "tts-adapter-or-imported" }
+  ],
+  "lines": [
+    {
+      "lineId": "DLG_01",
+      "speakerId": "maya",
+      "sceneId": "s01-showreel",
+      "startSec": 4.35,
+      "endSec": 6.0,
+      "text": "I tossed that pencil twice today.",
+      "direction": "suspicious",
+      "audioPath": "audio/tts/DLG_01.wav",
+      "isPlaceholder": true
+    },
+    {
+      "lineId": "DLG_02",
+      "speakerId": "maya",
+      "sceneId": "s01-showreel",
+      "startSec": 6.35,
+      "endSec": 8.2,
+      "text": "Watch closely when I open this.",
+      "direction": "determined",
+      "audioPath": "audio/tts/DLG_02.wav",
+      "isPlaceholder": true
+    },
+    {
+      "lineId": "DLG_03",
+      "speakerId": "maya",
+      "sceneId": "s01-showreel",
+      "startSec": 10.95,
+      "endSec": 12.6,
+      "text": "Why are there TWO of them?!",
+      "direction": "shocked",
+      "audioPath": "audio/tts/DLG_03.wav",
+      "isPlaceholder": true
+    }
+  ]
+}

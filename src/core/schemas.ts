@@ -67,13 +67,21 @@ export const LightingPresetSchema = z.enum([
 ]);
 
 export const CameraShotTypeSchema = z.enum([
+  'extreme-wide',
   'establishing-wide',
   'wide-action',
+  'full-body',
+  'medium-wide',
   'medium-dialogue',
   'medium',
+  'medium-close-up',
   'close-up',
   'extreme-close-up',
+  'insert',
+  'reaction',
+  'two-shot',
   'over-the-shoulder',
+  'pov',
   'tracking',
   'dolly',
   'pan-tilt',
@@ -84,6 +92,92 @@ export const CameraShotTypeSchema = z.enum([
   'static',
 ]);
 
+export const CameraShotSizeSchema = z.enum([
+  'extreme-wide',
+  'establishing-wide',
+  'full-body',
+  'medium-wide',
+  'medium',
+  'medium-dialogue',
+  'medium-close-up',
+  'close-up',
+  'extreme-close-up',
+  'insert',
+  'reaction',
+  'two-shot',
+  'over-the-shoulder',
+  'pov',
+]);
+
+export const CameraAngleSchema = z.enum([
+  'eye-level',
+  'low-angle',
+  'high-angle',
+  'ground-level',
+  'birds-eye',
+  'overhead',
+  'dutch',
+  'profile',
+  'three-quarter',
+  'rear-tracking',
+  'front-tracking',
+]);
+
+export const CompositionRuleSchema = z.enum([
+  'rule-of-thirds-left',
+  'rule-of-thirds-right',
+  'center',
+  'symmetrical',
+  'leading-lines',
+  'negative-space',
+  'foreground-frame',
+  'layered',
+  'balanced',
+  'subject-isolation',
+  'depth-based',
+  'frame-within-frame',
+  'off-center',
+]);
+
+export const CameraMovementTypeSchema = z.enum([
+  'static',
+  'dolly-in',
+  'dolly-out',
+  'track-left',
+  'track-right',
+  'track-forward',
+  'track-backward',
+  'pan',
+  'tilt',
+  'orbit',
+  'arc',
+  'crane-up',
+  'crane-down',
+  'pedestal-up',
+  'pedestal-down',
+  'push-in-reveal',
+  'pull-back-reveal',
+  'follow',
+  'lead',
+  'ots-drift',
+  'handheld',
+  'whip-pan',
+  'rack-target',
+]);
+
+export const LightingMoodSchema = z.enum([
+  'warm-welcoming',
+  'cold-isolated',
+  'suspenseful',
+  'mysterious',
+  'emotional',
+  'dramatic',
+  'playful',
+  'comedic',
+  'peaceful',
+  'nighttime-cinematic',
+]);
+
 export const CameraEasingSchema = z.enum([
   'linear',
   'easeInCubic',
@@ -91,11 +185,20 @@ export const CameraEasingSchema = z.enum([
   'easeInOutCubic',
   'easeOutExpo',
   'easeInOutQuad',
+  'easeInQuad',
+  'easeOutQuad',
+  'cubicBezier',
+  'smoothDamp',
+  'spring',
 ]);
 
 export const TransitionTypeSchema = z.enum([
   'hard-cut',
   'match-cut',
+  'cut-on-action',
+  'reaction-cut',
+  'j-cut',
+  'l-cut',
   'cross-dissolve',
   'fade-black',
   'whip-pan',
@@ -268,6 +371,10 @@ export const SceneActorSchema = z.object({
   expressions: z.array(ActorExpressionCueSchema).default([]),
   lookTargets: z.array(ActorLookTargetSchema).default([]),
   heldProp: z.string().optional(),
+  blockingRole: z.enum(['hero', 'partner', 'foreground', 'midground', 'background']).optional(),
+  screenSide: z.enum(['left', 'right', 'center']).optional(),
+  faceTowardTarget: z.boolean().optional(),
+  moveAlongDirection: z.boolean().optional(),
 });
 
 export const ScenePropSchema = z.object({
@@ -314,8 +421,24 @@ export const SceneEnvironmentSchema = z.object({
   gltfRef: z.string().optional(),
 });
 
+export const PracticalLightSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(['point', 'spot']).default('point'),
+  color: HexColorSchema.default('#ffdfa8'),
+  intensity: z.number().min(0).default(12),
+  position: Vec3Schema,
+  target: Vec3Schema.optional(),
+  distance: z.number().positive().default(18),
+  decay: z.number().min(0).default(1.8),
+  angle: z.number().min(0.05).max(Math.PI / 2).optional(),
+  penumbra: z.number().min(0).max(1).optional(),
+  castShadow: z.boolean().default(false),
+});
+
 export const SceneLightingSchema = z.object({
   preset: z.string().default('school-interior'),
+  mood: LightingMoodSchema.optional(),
+  locationId: z.string().optional(),
   keyColor: HexColorSchema.optional(),
   keyIntensity: z.number().min(0).optional(),
   keyPosition: Vec3Schema.optional(),
@@ -324,6 +447,11 @@ export const SceneLightingSchema = z.object({
   hemiIntensity: z.number().min(0).optional(),
   rimColor: HexColorSchema.optional(),
   rimIntensity: z.number().min(0).optional(),
+  rimPosition: Vec3Schema.optional(),
+  fillColor: HexColorSchema.optional(),
+  fillIntensity: z.number().min(0).optional(),
+  fillPosition: Vec3Schema.optional(),
+  practicalLights: z.array(PracticalLightSchema).optional(),
   fog: z
     .object({
       color: HexColorSchema,
@@ -334,19 +462,62 @@ export const SceneLightingSchema = z.object({
   exposure: z.number().positive().default(1.02),
 });
 
+export const KeyframeScalarSchema = z.object({
+  t: z.number().min(0),
+  value: z.number().finite(),
+});
+
+export const ShotDirectorNoteSchema = z.object({
+  audienceFocus: z.string(),
+  characterEmotion: z.string(),
+  informationRevealed: z.string(),
+  visualDominance: z.string(),
+  whereToLook: z.string(),
+  cameraCommunicates: z.string(),
+  shouldMove: z.boolean(),
+  enteringElement: z.string().optional(),
+  hiddenUntilReveal: z.string().optional(),
+  connectionToNext: z.string(),
+});
+
 export const CameraShotSchema = z.object({
   id: z.string().min(1),
   startSec: z.number().min(0),
   endSec: z.number().positive(),
   type: z.string().default('medium'),
+  shotSize: CameraShotSizeSchema.optional(),
+  angle: CameraAngleSchema.optional(),
+  composition: CompositionRuleSchema.optional(),
+  movement: CameraMovementTypeSchema.optional(),
+  projection: z.enum(['perspective', 'orthographic']).optional(),
+  orthoSize: z.number().positive().optional(),
   fov: z.number().min(15).max(110).default(44),
+  fovKeyframes: z.array(KeyframeScalarSchema).optional(),
+  rollDeg: z.number().min(-45).max(45).optional(),
+  rollKeyframes: z.array(KeyframeScalarSchema).optional(),
   easing: CameraEasingSchema.default('easeInOutCubic'),
+  bezier: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+  springStiffness: z.number().positive().optional(),
+  springDamping: z.number().positive().optional(),
   positionKeyframes: z.array(KeyframeVec3Schema).min(1),
   targetKeyframes: z.array(KeyframeVec3Schema).min(1),
   followActorId: z.string().optional(),
   followOffset: Vec3Schema.optional(),
+  followRelativeToActor: z.boolean().optional(),
   shakeIntensity: z.number().min(0).max(1.5).default(0),
+  handheldMode: z.boolean().optional(),
   transitionOut: TransitionTypeSchema.default('hard-cut'),
+  cutMotivation: z.string().optional(),
+  jCutSec: z.number().min(0).optional(),
+  lCutSec: z.number().min(0).optional(),
+  purpose: z.string().optional(),
+  subjectIds: z.array(z.string()).optional(),
+  dominantSubjectId: z.string().optional(),
+  revealPropId: z.string().optional(),
+  axisId: z.string().optional(),
+  screenDirection: z.enum(['left-to-right', 'right-to-left', 'toward-camera', 'away-from-camera', 'neutral']).optional(),
+  presetId: z.string().optional(),
+  directorNote: ShotDirectorNoteSchema.optional(),
   dof: z
     .object({
       enabled: z.boolean().default(false),
@@ -376,6 +547,7 @@ export const SceneSchema = z.object({
   props: z.array(ScenePropSchema).default([]),
   shots: z.array(CameraShotSchema).min(1),
   audioCues: z.array(SceneAudioCueSchema).default([]),
+  directorPlan: z.record(z.string(), z.unknown()).optional(),
 });
 
 // --- Audio & Voiceover ---

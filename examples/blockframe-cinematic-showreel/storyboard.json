@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "BLOCKFRAME Cinematic Showreel — Locker 14",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "totalDurationSec": 15.0,
+  "shots": [
+    {
+      "shotId": "SR01",
+      "sceneId": "s01-showreel",
+      "startSec": 0.0,
+      "endSec": 2.4,
+      "location": "school-hallway",
+      "framing": "establishing-wide",
+      "cameraMotion": "Three-quarter corridor dolly-in with foreground/midground/background depth.",
+      "action": "Moody hallway establishes Locker #14, Maya, and Devon staggered in depth.",
+      "dialogueLineIds": ["VO_01"],
+      "sfx": ["hallway_ambience"],
+      "transitionOut": "cut-on-action"
+    },
+    {
+      "shotId": "SR02",
+      "sceneId": "s01-showreel",
+      "startSec": 2.4,
+      "endSec": 4.2,
+      "location": "school-hallway",
+      "framing": "insert",
+      "cameraMotion": "Clean elevated push-in on rolling yellow pencil clue above caption zone.",
+      "action": "Yellow pencil rolls gently away from Locker #14 into center light pool.",
+      "dialogueLineIds": ["VO_01"],
+      "sfx": ["pencil_roll"],
+      "transitionOut": "reaction-cut"
+    },
+    {
+      "shotId": "SR03",
+      "sceneId": "s01-showreel",
+      "startSec": 4.2,
+      "endSec": 6.2,
+      "location": "school-hallway",
+      "framing": "medium",
+      "cameraMotion": "Three-quarter medium shot on left third with look room toward Devon.",
+      "action": "Maya points toward Locker #14 while turning to face Devon.",
+      "dialogueLineIds": ["DLG_01"],
+      "sfx": ["footstep_tile"],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "SR04",
+      "sceneId": "s01-showreel",
+      "startSec": 6.2,
+      "endSec": 8.4,
+      "location": "school-hallway",
+      "framing": "over-the-shoulder",
+      "cameraMotion": "Subtle OTS drift past Devon shoulder onto Maya.",
+      "action": "Maya challenges Devon to watch as she reaches for Locker #14.",
+      "dialogueLineIds": ["DLG_02"],
+      "sfx": ["locker_creak"],
+      "transitionOut": "match-cut"
+    },
+    {
+      "shotId": "SR05",
+      "sceneId": "s01-showreel",
+      "startSec": 8.4,
+      "endSec": 10.8,
+      "location": "school-hallway",
+      "framing": "medium-close-up",
+      "cameraMotion": "Push-in reveal on open side of Locker #14 door arc.",
+      "action": "Locker door swings open revealing two identical yellow pencils on shelf.",
+      "dialogueLineIds": [],
+      "sfx": ["tension_ping"],
+      "transitionOut": "reaction-cut"
+    },
+    {
+      "shotId": "SR06",
+      "sceneId": "s01-showreel",
+      "startSec": 10.8,
+      "endSec": 12.8,
+      "location": "school-hallway",
+      "framing": "close-up",
+      "cameraMotion": "Fast ease-out shock push onto Maya face.",
+      "action": "Maya recoils in wide-eyed shock and glances sharply toward Devon.",
+      "dialogueLineIds": ["DLG_03"],
+      "sfx": ["comedy_sting"],
+      "transitionOut": "hard-cut"
+    },
+    {
+      "shotId": "SR07",
+      "sceneId": "s01-showreel",
+      "startSec": 12.8,
+      "endSec": 15.0,
+      "location": "school-hallway",
+      "framing": "two-shot",
+      "cameraMotion": "Restrained pull-back closing button with fade-black.",
+      "action": "Maya stares deadpan while Devon waves sheepishly beside open locker.",
+      "dialogueLineIds": ["VO_02"],
+      "sfx": ["soft_chime"],
+      "transitionOut": "fade-black"
+    }
+  ]
+}

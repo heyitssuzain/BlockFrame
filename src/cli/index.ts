@@ -11,6 +11,10 @@ import {
   renderProjectPipeline,
 } from '../orchestrator/projectOrchestrator.js';
 import { startPreviewServer } from '../preview/previewServer.js';
+import { directScene } from '../engine/director/cinematicDirector.js';
+import { critiqueAndRefineScene, evaluateSceneCinematography } from '../engine/camera/previzAndCritique.js';
+import { writeJsonFile } from '../core/paths.js';
+import path from 'node:path';
 
 function usage(): void {
   console.log(`BLOCKFRAME Ultimate CLI v2.0.0
@@ -21,6 +25,8 @@ Usage:
   blockframe build-audio <project.json> [--tts local-guide|local-sapi|imported|openai|elevenlabs]
   blockframe build-subtitles <project.json>
   blockframe render <project.json> [--quality draft|preview|high|final] [--resolution WxH] [--resume] [--max-frames N] [--out final.mp4]
+  blockframe direct <project.json> [--genre mystery|comedy|suspense|emotional|adventure|slice-of-life] [--write]
+  blockframe critique <project.json> [--refine]
   blockframe qa <project.json> [--mp4 renders/final.mp4]
   blockframe preview <project.json> [--port 4310]
 `);
@@ -126,6 +132,44 @@ async function main(): Promise<void> {
       });
       console.log(JSON.stringify({ render: renderResult, qaPassed: qaReport.passed }, null, 2));
       if (!renderResult.validation.passed || !qaReport.passed) process.exit(1);
+      break;
+    }
+
+    case 'direct': {
+      const projectPath = args[1];
+      if (!projectPath) throw new Error('project.json path required.');
+      const loaded = loadProject(projectPath);
+      const genre = (getArg(args, '--genre') ?? 'mystery') as 'mystery' | 'comedy' | 'suspense' | 'emotional' | 'adventure' | 'slice-of-life';
+      const doWrite = args.includes('--write');
+      const aspect = loaded.project.aspectRatio === '16:9' ? 16 / 9 : loaded.project.aspectRatio === '1:1' ? 1 : 9 / 16;
+      const summaries = loaded.scenes.map((sc, idx) => {
+        const { directedScene, plan } = directScene(sc, { genre, aspect, reblockActors: true });
+        if (doWrite) {
+          writeJsonFile(path.join(loaded.rootDir, loaded.project.scenes[idx]), directedScene);
+        }
+        return plan;
+      });
+      console.log(JSON.stringify({ projectId: loaded.project.projectId, written: doWrite, plans: summaries }, null, 2));
+      break;
+    }
+
+    case 'critique': {
+      const projectPath = args[1];
+      if (!projectPath) throw new Error('project.json path required.');
+      const loaded = loadProject(projectPath);
+      const aspect = loaded.project.aspectRatio === '16:9' ? 16 / 9 : loaded.project.aspectRatio === '1:1' ? 1 : 9 / 16;
+      const doRefine = args.includes('--refine');
+      const reports = loaded.scenes.map((sc, idx) => {
+        if (doRefine) {
+          const res = critiqueAndRefineScene(sc, loaded.characters, { aspect });
+          if (res.revisionsApplied.length > 0) {
+            writeJsonFile(path.join(loaded.rootDir, loaded.project.scenes[idx]), res.refinedScene);
+          }
+          return { sceneId: sc.sceneId, revisionsApplied: res.revisionsApplied, before: res.before, after: res.after };
+        }
+        return evaluateSceneCinematography(sc, loaded.characters, { aspect });
+      });
+      console.log(JSON.stringify({ projectId: loaded.project.projectId, refined: doRefine, reports }, null, 2));
       break;
     }
 

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "characterId": "devon",
+  "displayName": "Devon",
+  "role": "partner",
+  "rig": "R6",
+  "appearance": {
+    "skinColor": "#c68642",
+    "shirtColor": "#2f8f5b",
+    "pantsColor": "#2b303a",
+    "shoeColor": "#20242c",
+    "hairStyle": "short-spiky",
+    "hairColor": "#1f1814",
+    "accessories": [
+      { "type": "cap", "color": "#f2b830", "mount": "head" },
+      { "type": "notebook", "color": "#d64545", "mount": "right-hand" }
+    ],
+    "material": { "roughness": 0.38, "metalness": 0.04 }
+  },
+  "expressions": {
+    "defaultFace": "smirk",
+    "available": ["neutral", "happy", "smirk", "surprised", "shocked", "worried", "angry", "sad", "blink", "talk_a", "talk_o", "deadpan"]
+  },
+  "voiceBinding": {
+    "speakerId": "devon",
+    "delivery": "playful, dry humor",
+    "providerVoiceRef": "RESOLVE_FROM_ENV_OR_IMPORT"
+  },
+  "continuityLocked": true
+}

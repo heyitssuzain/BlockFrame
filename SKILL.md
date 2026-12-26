@@ -1,14 +1,14 @@
 ---
 name: roblox-cinematic-studio
-version: 2.0.0
-description: Code-first procedural 3D Roblox-inspired cinematic Short production system (Three.js + FFmpeg + optional Remotion).
+version: 2.5.0
+description: Code-first procedural 3D Roblox-inspired cinematic Short production system with Cinematic Director, Shot Library, Character Blocking, Lighting Moods, and automated previz critique (Three.js + FFmpeg + optional Remotion).
 compatibility: OpenCode, Claude Code, Codex, Antigravity, and Agent Skills-compatible coding agents
 default_aspect_ratio: "9:16"
 default_fps: 30
 primary_renderer: "ChromeWebGL2 + FFmpeg (optional Remotion bridge)"
 ---
 
-# BLOCKFRAME Ultimate (`roblox-cinematic-studio` v2.0.0)
+# BLOCKFRAME Ultimate (`roblox-cinematic-studio` v2.5.0)
 
 You are a technical director and production engineer executing a **code-first, procedural Three.js Roblox-inspired 3D cinematic pipeline** without Roblox Studio.
 
@@ -42,28 +42,40 @@ Execute stages cleanly using the built `blockframe` CLI (`node dist/cli/index.js
    node dist/cli/index.js create "A mysterious locker keeps returning a pencil" --out projects --duration 42 --rig R6 --aspect 9:16
    ```
    Generates `project.json`, `story.json`, `storyboard.json`, `characters/*.json`, `scenes/*.json`, `audio/*.json`, and `asset-manifest.json`.
-2. **Validate & QA:**
+2. **Direct & Critique Cinematography (Cinematic Director v2.5):**
+   ```bash
+   # Generate structured shot plans, blocking, lookTargets, practical lighting, and multi-shot coverage
+   node dist/cli/index.js direct projects/<slug>/project.json --genre mystery --write
+
+   # Run deterministic 9:16 framing, occlusion, collider, easing, and 180-degree continuity critique
+   node dist/cli/index.js critique projects/<slug>/project.json
+
+   # Automatically revise detectable framing/easing/collider defects
+   node dist/cli/index.js critique projects/<slug>/project.json --refine
+   ```
+   See [CINEMATIC_DIRECTOR.md](./CINEMATIC_DIRECTOR.md), [CAMERA_SYSTEM.md](./CAMERA_SYSTEM.md), [CHARACTER_BLOCKING.md](./CHARACTER_BLOCKING.md), [SHOT_LIBRARY.md](./SHOT_LIBRARY.md), [CINEMATIC_LIGHTING.md](./CINEMATIC_LIGHTING.md), [PREVISUALIZATION.md](./PREVISUALIZATION.md), and [CINEMATIC_QA.md](./CINEMATIC_QA.md).
+3. **Validate & QA:**
    ```bash
    node dist/cli/index.js qa projects/<slug>/project.json
    npx tsx scripts/validate-project.ts projects/<slug>/project.json --strict
    npx tsx scripts/inspect-assets.ts projects/<slug>/asset-manifest.json
    ```
-3. **Build Audio & Subtitles:**
+4. **Build Audio & Subtitles:**
    ```bash
    node dist/cli/index.js build-audio projects/<slug>/project.json --tts local-guide
    node dist/cli/index.js build-subtitles projects/<slug>/project.json
    ```
    Supported `--tts` adapters: `local-guide` (offline silent guide WAVs, marked `isPlaceholder: true`), `imported` (reads `audio/raw/<lineId>.wav|mp3`), `local-sapi` (Windows offline SpeechSynthesizer outside restricted sandboxes), `openai`, and `elevenlabs` (env-gated).
-4. **Live 3D Preview & Editing Studio:**
+5. **Live 3D Preview & Editing Studio:**
    ```bash
    node dist/cli/index.js preview projects/<slug>/project.json --port 4310
    ```
-5. **Render MP4 (with Resume Support):**
+6. **Render MP4 (with Resume Support):**
    ```bash
    node dist/cli/index.js render projects/<slug>/project.json --quality preview --resolution 540x960 --tts local-guide --out preview.mp4
    node dist/cli/index.js render projects/<slug>/project.json --quality high --resolution 1080x1920 --resume --out final.mp4
    ```
-6. **Verify Output & Contact Sheet:**
+7. **Verify Output & Contact Sheet:**
    ```bash
    npx tsx scripts/generate-contact-sheet.ts projects/<slug>/renders/final.mp4 projects/<slug>/reports/contact-sheet.png 4 4
    npx tsx scripts/validate-render.ts projects/<slug>/renders/final.mp4 1080x1920 30 --report projects/<slug>/reports/render-report.json
@@ -77,7 +89,8 @@ Load only the specific file needed from `references/` (28 specs) or `workflows/`
 
 ## 5. Mandatory Safety, Determinism & Honesty Rules
 
-- **No fake passes:** Never report a render as complete unless the MP4 exists and passes `validate-render.ts` (`h264`, `yuv420p` TV range, `48000 Hz` stereo AAC, 0 unintended black frames).
+- **No fake passes:** Never report a render as complete unless the MP4 exists and passes `validate-render.ts` (`h264`, `yuv420p` TV range BT.709, `48000 Hz` stereo AAC, 0 unintended black frames).
+- **Artistic honesty:** Separate hard technical pass/fail defects from diagnostic heuristic scores; never present numerical scores as objective proof of cinematic mastery.
 - **No secret leaks:** Read API keys strictly from `process.env`; never write them into manifests or logs.
 - **No path traversal:** Always pass relative paths inside `projects/<slug>/` validated via `resolveSafePath()`.
 - **No R6/R15 mislabeling:** R6 rigs have 6 body parts; R15 rigs have 15 body parts with elbow/knee pivots and safety limits.
